@@ -1,0 +1,96 @@
+{
+  "_readme": "One entry per tile in the Work grid. Fields — title: tile heading; client: who it was built for (shown under the title); platform: short label such as 'Custom Build', 'Power BI', 'Looker Studio', 'Tableau'; description: one or two sentences shown when the tile is hovered or tapped; url: REQUIRED, where the tile opens (new tab); thumbnail: path to an image inside your repo's assets folder, e.g. 'assets/thumbs/proto.jpg' (leave null, or let it fail to load, to get a coloured placeholder); accent: placeholder colour 'gold' | 'navy' | 'slate'; size: tile shape 'normal' | 'wide' | 'tall' | 'large'. Tip: avoid spaces and '&' in image file names (use 'untitled-design.gif', 'h-and-c.jpg'). Each entry must keep valid JSON: double quotes, no trailing commas.",
+  "projects": [
+    {
+      "title": "Journey of a VSLA's Poultry Farm",
+      "client": "Proto / Hail & Cotton",
+      "platform": "Custom Build",
+      "description": "Follows a village savings and loans group's poultry farm, with each farmer's flock tracked by day of cycle.",
+      "url": "https://equipgroup-mw.github.io/proto-v1/",
+      "thumbnail": "assets/thumbs/proto.jpg",
+      "accent": "gold",
+      "size": "wide"
+    },
+    {
+      "title": "Equip Groceries Monitor",
+      "client": "Equip Group",
+      "platform": "Custom Build",
+      "description": "Shows the changes in price of large range of tracked groceries and consumer goods",
+      "url": "https://equipgroup-mw.github.io/groceries-app/",
+      "thumbnail": "assets/thumbs/equipGroceries.png",
+      "accent": "navy",
+      "size": "normal"
+    },
+    {
+      "title": "Financial Scaling of a Network of VSLA Groups",
+      "client": "Hail & Cotton",
+      "platform": "Custom Build",
+      "description": "Tracks how savings and loans groups in one network grow financially over time.",
+      "url": "https://equipgroup-mw.github.io/H-C_Demo/",
+      "thumbnail": "assets/thumbs/H&C.jpg",
+      "accent": "slate",
+      "size": "tall"
+    },
+    {    
+      "title": "Monitoring platform concept for poultry farmers",
+      "client": " Equip Group",
+      "platform": "Custom Build",
+      "description": "Tracks the performance and status of network poultry farmers",
+      "url": "https://equipgroup-mw.github.io/proto-prototype5/",
+      "thumbnail": "assets/thumbs/proto-prototype.png",
+      "accent": "slate",
+      "size": "normal"
+    },
+    {
+      "title": "The Youth Entrepreneurship for the Future of Agriculture",
+      "client": "MAFECO / AGRA",
+      "platform": "Looker Studio",
+      "description": "Tracks youth entrepreneurship in agriculture for MAFECO and AGRA.",
+      "url": "https://equipgroup-mw.github.io/apatsa-demo/",
+      "thumbnail": "assets/thumbs/mafeco.png",
+      "accent": "slate",
+      "size": "normal"
+    },
+
+    {
+      "title": "Magic Wall for 2025 Malawi Elections",
+      "client": "Mibawa TV",
+      "platform": "Custom Build",
+      "description": "The live results map used on Mibawa TV during the 2025 elections. Results sent by text were parsed for all 28 districts and drawn on a D3.js map as presenters spoke.",
+      "url": "https://danyankho.github.io/Elections2025-App/",
+      "thumbnail": "assets/thumbs/mibawa.jpg",
+      "accent": "gold",
+      "size": "large"
+    },
+    {
+      "title": "Productivity & Growth of a Mega Farm",
+      "client": "Elim Farms",
+      "platform": "Custom Build",
+      "description": "Harvest, irrigation, land and financial data for a large banana farm, with an interactive farm map.",
+      "url": "https://danyankho.github.io/DemoFarms/",
+      "thumbnail": "assets/thumbs/elim.png",
+      "accent": "navy",
+      "size": "wide"
+    },
+    {
+      "title": "Nationwide Governance of Malawi's NGO's",
+      "client": "NGORA",
+      "platform": "Custom Build",
+      "description": "A national map of NGO governance across Malawi, built for the NGO Regulatory Authority.",
+      "url": "https://danyankho.github.io/NGORA-dashboard-map/",
+      "thumbnail": "assets/thumbs/ngora.png",
+      "accent": "navy",
+      "size": "normal"
+    },
+        {
+      "title": "Verification of Financial & Entrepreneurial Scaling",
+      "client": "Zantchito",
+      "platform": "Custom Build",
+      "description": "Checks the evidence of financial and entrepreneurial growth for the Zantchito programme.",
+      "url": "https://equipgroup-mw.github.io/Zan-Demo/",
+      "thumbnail": "assets/thumbs/Z.png",
+      "accent": "navy",
+      "size": "normal"
+    }
+  ]
+}

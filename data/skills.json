@@ -1,0 +1,45 @@
+{
+  "_readme": "Edit the 'What I work with' section here. Each entry in 'categories' becomes one block — title: heading; icon: one of database, code, chart, cloud, activity, grid, lightbulb, zap, pen, wrench, flag (anything else falls back to code); skills: list of {name, note}. 'note' is the small grey detail shown under the name (optional). If you ever want a proficiency bar again, add 'level' (0-100) to a skill and a bar will appear. The site ignores unknown keys.",
+  "categories": [
+    {
+      "title": "Data engineering and automation",
+      "icon": "database",
+      "skills": [
+        { "name": "Python", "note": "Flask, pandas, NumPy, Playwright" },
+        { "name": "Google Apps Script", "note": "Sheets backends, scheduled reports" },
+        { "name": "Telegram and SMS bots", "note": "Parsing and validating incoming messages" },
+        { "name": "Raspberry Pi + GSM modem", "note": "SMS gateways for groups without internet" }
+      ]
+    },
+    {
+      "title": "Dashboards and visualisation",
+      "icon": "chart",
+      "skills": [
+        { "name": "D3.js", "note": "Map projections, GeoJSON, custom charts" },
+        { "name": "Chart.js", "note": "Dashboards on live Google Sheets data" },
+        { "name": "Flourish", "note": "Data stories for LinkedIn" },
+        { "name": "Canva", "note": "Annual report and editorial layout" }
+      ]
+    },
+    {
+      "title": "Web apps",
+      "icon": "code",
+      "skills": [
+        { "name": "JavaScript", "note": "Vanilla JS, Fetch API, PapaParse" },
+        { "name": "Progressive web apps", "note": "Installable on phones and desktops" },
+        { "name": "Firebase", "note": "Booking and real-time apps" },
+        { "name": "GitHub Pages", "note": "Static hosting, GitHub API as a serverless backend" }
+      ]
+    },
+    {
+      "title": "Field data collection",
+      "icon": "activity",
+      "skills": [
+        { "name": "KoboCollect and XLSForm", "note": "Survey templates for programme research" },
+        { "name": "Google Forms and Sheets", "note": "Intake and monitoring workflows" },
+        { "name": "Multilingual flows", "note": "English, Chichewa, Chitumbuka" },
+        { "name": "Data validation", "note": "Checking results before they go live" }
+      ]
+    }
+  ]
+}

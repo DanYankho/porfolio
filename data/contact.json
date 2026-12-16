@@ -1,0 +1,10 @@
+{
+  "_readme": "Edit your contact details here. headline: the big heading of the contact section; blurb: the paragraph under it; email: shown as the mail link (leave empty string to hide it); socials: list of {icon: github|linkedin|mail|link, label: tooltip text, url}. The site ignores unknown keys.",
+  "headline": "Let's work on something with data",
+  "blurb": "I'm open to consulting work and collaborations in agriculture, food security and public data. Email is the best way to reach me.",
+  "email": "danyankho@gmail.com",
+  "socials": [
+    { "icon": "github", "label": "GitHub", "url": "https://github.com/danyankho" },
+    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/danford-yankho-mponda" }
+  ]
+}

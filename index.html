@@ -1,1 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danford Mponda | Data Engineer, Malawi</title>
+<meta name="description" content="Portfolio of Danford Mponda, a data engineer at Equip Consulting Group in Malawi building dashboards, automation systems and data-collection pipelines for agriculture and food security.">
+<meta name="theme-color" content="#0d2136">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PORTFOLIO — content loads from ./data/ (projects, skills, contact).
+   Sections alternate light and dark so text always sits on a
+   strongly contrasting background. Navy + gold follows Equip brand.
+   ============================================================ */
+:root{
+  --navy:#0d2136;
+  --navy-deep:#071523;
+  --navy-soft:#1a3450;
+  --gold:#a8935a;
+  --gold-light:#cbb88c;
+  --gold-ink:#7a6636;       /* gold dark enough to read on cream */
+  --cream:#f4f2ef;
+  --white:#ffffff;
+  --danger:#ff9a8a;
+  --radius:4px;
+  --header-h:64px;
+  --gap:6px;
+  --ease:cubic-bezier(.22,.85,.32,1);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--sans);background:var(--navy);color:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--navy-deep)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:2px}
+.container{width:min(1200px,92%);margin-inline:auto}
 
+/* ---------- section themes: each section sets its own text/background tokens ---------- */
+.theme-light{--s-bg:var(--cream);--s-fg:#0d2136;--s-muted:#3a4857;--s-accent:var(--gold-ink);--s-rule:rgba(13,33,54,.28);--s-rule-soft:rgba(13,33,54,.14)}
+.theme-dark{--s-bg:var(--navy);--s-fg:#f6f2e8;--s-muted:#d3dbe5;--s-accent:var(--gold-light);--s-rule:rgba(203,184,140,.5);--s-rule-soft:rgba(255,255,255,.16)}
+.theme-deep{--s-bg:var(--navy-deep);--s-fg:#f6f2e8;--s-muted:#d3dbe5;--s-accent:var(--gold-light);--s-rule:rgba(203,184,140,.5);--s-rule-soft:rgba(255,255,255,.16)}
+section.themed{background:var(--s-bg);color:var(--s-fg);padding:6rem 0}
+.sec-head{margin-bottom:2.8rem;max-width:46rem}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.2}
+.sec-head p{color:var(--s-muted);margin-top:.8rem;font-size:1.05rem}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);display:flex;align-items:center;
+  background:rgba(7,21,35,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(203,184,140,.28)}
+.nav-inner{width:min(1200px,92%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:#fff}
+.logo i{font-style:normal;color:var(--gold-light)}
+.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+.nav-links a{color:#e3e8ee;font-size:.95rem;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-light)}
+.nav-links a.active{box-shadow:0 1px 0 var(--gold-light);padding-bottom:2px}
+.nav-links .nav-cta{border:1px solid var(--gold-light);color:var(--gold-light);padding:.4rem 1.05rem;border-radius:var(--radius);box-shadow:none}
+.nav-links .nav-cta:hover{background:var(--gold-light);color:var(--navy-deep)}
+.nav-toggle{display:none;background:none;border:0;color:#fff;width:2.6rem;height:2.6rem;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero: always one full screen, never cropped ---------- */
+.hero{
+  position:relative;
+  min-height:100vh;min-height:100dvh;      /* full screen, grows instead of cropping if content is taller */
+  display:flex;align-items:center;
+  padding:calc(var(--header-h) + 1.5rem) 0 2rem;
+  background:radial-gradient(rgba(203,184,140,.22) 1px,transparent 1.3px) 0 0/30px 30px,var(--navy);
+  overflow:hidden;
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{
+  font-family:var(--serif);font-weight:600;color:#fff;
+  font-size:clamp(1.7rem,min(4.8vw,7.2vh),4rem);   /* scales with width AND height so it always fits */
+  line-height:1.12;letter-spacing:-.01em;max-width:19ch;
+}
+.hero-sub{font-size:clamp(1rem,min(1.7vw,2.6vh),1.25rem);color:#d9e0e8;max-width:36rem;margin-top:1.4rem}
+.hero-sub strong{color:#fff;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;padding:.85rem 1.6rem;border-radius:var(--radius);font-weight:500;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--gold-light);color:var(--navy-deep)}
+.btn-primary:hover{background:#e0d2ae}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{border-color:var(--gold-light);color:var(--gold-light)}
+
+/* portrait: save your photo as assets/danford.jpg (portrait, ~4:5) */
+.portrait{
+  position:relative;justify-self:end;
+  height:min(70vh,70dvh,620px);aspect-ratio:4/5;max-width:100%;
+}
+.portrait::before{content:"";position:absolute;inset:0;border:1px solid var(--gold-light);transform:translate(16px,16px);pointer-events:none}
+.portrait-frame{position:absolute;inset:0;background:var(--navy-soft);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait-frame span{font-family:var(--serif);font-size:4rem;color:var(--gold-light)}
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero h1,.hero-sub,.hero-cta,.portrait{animation:rise .8s var(--ease) both}
+.hero-sub{animation-delay:.12s}.hero-cta{animation-delay:.24s}.portrait{animation-delay:.2s}
+
+/* ---------- facts strip ---------- */
+.facts{background:var(--gold-light);color:var(--navy-deep)}
+.facts .container{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:2.2rem 0}
+.fact b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;color:var(--navy-deep)}
+.fact span{display:block;margin-top:.3rem;font-size:.98rem;color:#1b2b3d;font-weight:500;max-width:22rem}
+
+/* ---------- about (light) ---------- */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:start}
+.about-copy p{color:var(--s-muted);font-size:1.05rem;max-width:41rem}
+.about-copy p+p{margin-top:1.1rem}
+.about-copy strong{color:var(--s-fg);font-weight:700}
+.about-points{list-style:none;margin-top:1.8rem;display:grid;gap:.85rem}
+.about-points li{display:flex;gap:.7rem;align-items:flex-start;color:var(--s-fg)}
+.about-points svg{flex:none;margin-top:.4rem;color:var(--s-accent)}
+.glance{border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1.6rem}
+.glance h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin-bottom:1.1rem}
+.glance dl{display:grid;gap:1.1rem}
+.glance dt{font-size:.88rem;font-weight:700;color:var(--s-accent)}
+.glance dd{color:var(--s-fg)}
+
+/* ---------- work grid (dark) ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(280px,25vw,330px);grid-auto-flow:dense;gap:var(--gap)}
+.tile{position:relative;display:block;grid-column:span 1;grid-row:span 1;overflow:hidden;background:var(--navy-soft);cursor:pointer;isolation:isolate;color:#fff}
+.tile.size-wide{grid-column:span 2}
+.tile.size-tall{grid-row:span 2}
+.tile.size-large{grid-column:span 2;grid-row:span 2}
+.tile-media{position:absolute;inset:0;overflow:hidden}
+.tile-media img,.tile-media .placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .45s var(--ease)}
+.tile-media .placeholder{background:linear-gradient(155deg,var(--tile-a,#0d2136),var(--tile-b,#1a3450))}
+.tile-media .placeholder::after{content:"";position:absolute;inset:0;background:var(--chart-mask) center/56% auto no-repeat;opacity:.16;mix-blend-mode:screen}
+
+/* title strip shown only on touch screens so each tile is labelled before it is tapped */
+.tile-caption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:2.5rem 1.1rem .9rem;display:none;
+  font-family:var(--serif);font-size:1.05rem;line-height:1.3;color:#fff;
+  background:linear-gradient(0deg,rgba(7,21,35,.92),rgba(7,21,35,0));transition:opacity .3s}
+@media (hover:none){.tile-caption{display:block}}
+.tile.is-active .tile-caption{opacity:0}
+
+/* the hover/tap panel: image is dimmed almost to black so text never fights it */
+.tile-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem 1.5rem;
+  background:rgba(5,14,24,.92);opacity:0;transform:translateY(8px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.tile-rule{width:36px;height:2px;background:var(--gold-light);margin-bottom:.9rem}
+.tile-title{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.25;color:#fff}
+.tile-meta{margin-top:.5rem;font-size:.85rem;font-weight:700;color:var(--gold-light)}
+.tile-desc{margin-top:.6rem;font-size:.95rem;line-height:1.5;color:#e6ebf1;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tile-open{align-self:flex-start;margin-top:1rem;display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--gold-light);color:var(--navy-deep);font-weight:700;font-size:.92rem;padding:.6rem 1.1rem;border-radius:var(--radius)}
+.tile-open svg{width:15px;height:15px}
+
+@media (hover:hover){
+  .tile:hover .tile-overlay{opacity:1;transform:none}
+  .tile:hover .tile-media img,.tile:hover .tile-media .placeholder{transform:scale(1.05);filter:brightness(.5)}
+}
+.tile:focus-visible .tile-overlay,.tile.is-active .tile-overlay{opacity:1;transform:none}
+.tile:focus-visible{outline-offset:-3px}
+@media (hover:none){
+  .tile-open{padding:.8rem 1.3rem;font-size:1rem}   /* bigger tap target on touch */
+}
+
+/* ---------- skills (light) ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.6rem 2.2rem}
+.skill-cat h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.3;display:flex;align-items:center;gap:.6rem;padding-bottom:.8rem;margin-bottom:.4rem;border-bottom:2px solid var(--gold)}
+.skill-cat h3 svg{color:var(--s-accent);flex:none}
+.skill-row{padding:.8rem 0;border-bottom:1px solid var(--s-rule-soft)}
+.skill-row:last-child{border-bottom:0}
+.skill-row b{display:block;font-weight:700;color:var(--s-fg)}
+.skill-row span{display:block;color:var(--s-muted);font-size:.95rem;line-height:1.5}
+.bar{height:4px;border-radius:4px;background:var(--s-rule-soft);margin-top:.5rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+
+/* ---------- experience (dark) ---------- */
+.timeline{position:relative;max-width:48rem;padding-left:2.2rem}
+.timeline::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:2px;background:var(--s-rule)}
+.tl-item{position:relative;padding-bottom:2.8rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:calc(-2.2rem - 4px);top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 0 4px var(--s-bg)}
+.tl-date{font-size:.92rem;font-weight:700;color:var(--s-accent)}
+.tl-item h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:.2rem 0 .1rem;color:var(--s-fg)}
+.tl-item .org{color:var(--s-muted)}
+.tl-item ul{margin-top:.9rem;list-style:none;display:grid;gap:.6rem}
+.tl-item ul li{color:var(--s-muted);padding-left:1.2rem;position:relative}
+.tl-item ul li::before{content:"";position:absolute;left:0;top:.75em;width:.5rem;height:2px;background:var(--gold-light)}
+
+/* ---------- contact (light) ---------- */
+.contact .sec-head{margin-bottom:0}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem)}
+.contact-mail{display:inline-block;margin-top:1.8rem;word-break:break-all;font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.7rem);color:var(--s-fg);border-bottom:2px solid var(--gold)}
+.contact-mail:hover{color:var(--s-accent)}
+.socials{display:flex;gap:.9rem;margin-top:2rem;flex-wrap:wrap}
+.socials a{width:2.9rem;height:2.9rem;border-radius:var(--radius);border:1px solid var(--s-rule);display:flex;align-items:center;justify-content:center;color:var(--s-fg);transition:color .2s,border-color .2s,background .2s}
+.socials a:hover{background:var(--navy);color:var(--gold-light);border-color:var(--navy)}
+
+/* ---------- load feedback ---------- */
+.load-error{grid-column:1/-1;width:100%;max-width:44rem;border:1px dashed var(--danger);color:var(--danger);border-radius:var(--radius);padding:1.2rem 1.4rem;font-size:.92rem;line-height:1.6}
+.theme-light .load-error{color:#a3361f;border-color:#a3361f}
+.load-error code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.load-error .tip{display:block;margin-top:.5rem;opacity:.9}
+.load-error.ok{border-color:var(--gold);color:var(--s-muted)}
+
+/* ---------- footer ---------- */
+footer{padding:1.8rem 0;background:var(--navy-deep);color:#c3ccd7;border-top:1px solid rgba(203,184,140,.28)}
+.foot-inner{width:min(1200px,92%);margin-inline:auto;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.9rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(260px,38vw,320px)}
+}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:2.6rem}
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .portrait{order:-1;justify-self:start;height:min(26vh,26dvh,240px);margin:0 16px 12px 0}
+  .portrait::before{transform:translate(10px,10px)}
+}
+@media (max-width:640px){
+  :root{--header-h:60px}
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--navy-deep);border-bottom:1px solid rgba(203,184,140,.28);padding:0 4%;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s .3s}
+  .nav-links.open{max-height:360px;visibility:visible;transition:max-height .3s ease}
+  .nav-links li{border-top:1px solid rgba(255,255,255,.14)}
+  .nav-links li a{display:block;padding:.95rem .2rem;font-size:1rem}
+  .nav-links a.active{box-shadow:none;padding-bottom:.95rem}
+  .nav-links .nav-cta{border:0;border-radius:0;padding:.95rem .2rem;color:#e3e8ee}
+  section.themed{padding:4rem 0}
+  .hero{padding-top:calc(var(--header-h) + 1rem)}
+  .hero-cta{margin-top:1.4rem}
+  .facts .container{grid-template-columns:1fr;gap:1.3rem;padding:1.8rem 0}
+  .grid{grid-template-columns:1fr;grid-auto-rows:280px}
+  .tile.size-wide,.tile.size-large,.tile.size-tall{grid-column:span 1;grid-row:span 1}
+}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="background:#7a1f2b;color:#fff;padding:1rem;font-family:system-ui,sans-serif;text-align:center">
+    This portfolio needs JavaScript because its content (projects, skills, contact) is loaded from the JSON files in the <code>data/</code> folder.
+  </div>
+</noscript>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">Danford Mponda<i>.</i></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>I build dashboards and data pipelines for agriculture and food security in Malawi.</h1>
+      <p class="hero-sub">Data Engineer at <strong>Equip Consulting Group</strong>. My work runs from SMS reporting for rural savings groups to live election results on national television.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-frame">
+        <span aria-hidden="true">DM</span>
+        <!-- Put your photo at assets/danford.jpg (or change this path) -->
+        <img src="assets/images/danford_mponda.png" alt="Portrait of Danford Mponda" onerror="this.remove()">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FACTS ================= -->
+<div class="facts">
+  <div class="container">
+    <div class="fact"><b>28</b><span>districts of election results parsed and mapped live on air</span></div>
+    <div class="fact"><b>17</b><span>rural savings groups reporting by SMS with no internet</span></div>
+    <div class="fact"><b>3</b><span>languages in the savings chatbot: English, Chichewa and Chitumbuka</span></div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="themed theme-light" id="about">
+  <div class="container">
+    <div class="sec-head"><h2>Practical data tools for places where data is hard to collect</h2></div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I'm a data engineer at <strong>Equip Consulting Group</strong> in Malawi. I build dashboards, automation systems and data-collection pipelines for organisations working in <strong>agriculture, agricultural economics and food security</strong>.</p>
+        <p>Most projects start with a practical problem: results arriving by text message, farm records scattered across spreadsheets, field reports that need a site visit to collect. I build the plumbing that turns those into something people can read and act on, using lightweight tools that fit the setting, such as Google Sheets, Chart.js, D3.js and GitHub Pages.</p>
+        <p>I also publish data stories on LinkedIn, on topics like fuel prices, the 2024 Labour Force Survey and Malawi's FIFA ranking.</p>
+        <ul class="about-points">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Built and ran the Magic Wall, the live results map on Mibawa TV during the 2025 elections</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Built an SMS gateway on a Raspberry Pi and GSM modem so savings groups can report without smartphones</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Taught myself JavaScript and Python through hands-on client work</li>
+        </ul>
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <h3>At a glance</h3>
+        <dl>
+          <div><dt>Role</dt><dd>Data Engineer, Equip Consulting Group</dd></div>
+          <div><dt>Based in</dt><dd>Malawi</dd></div>
+          <div><dt>Education</dt><dd>BSc in Electronics, University of Malawi</dd></div>
+          <div><dt>Works with</dt><dd>Python, JavaScript, D3.js, Chart.js, Google Apps Script, Firebase</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK (data/projects.json) ================= -->
+<section class="themed theme-deep" id="projects">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Live dashboards from client engagements. Hover a tile to read about it, then click to open the full version. On a phone or tablet, tap once to read, then tap Open project.</p>
+    </div>
+    <div class="grid" id="projGrid"><div class="load-error">Loading projects…</div></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS (data/skills.json) ================= -->
+<section class="themed theme-light" id="skills">
+  <div class="container">
+    <div class="sec-head">
+      <h2>What I work with</h2>
+      <p>The tools I use most often to collect, move and show data.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"><div class="load-error">Loading skills…</div></div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="themed theme-dark" id="experience">
+  <div class="container">
+    <div class="sec-head"><h2>Experience and education</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-date">February 2026 to present</p>
+        <h3>Data Engineer</h3>
+        <p class="org">Equip Consulting Group, Malawi</p>
+        <ul>
+          <li>Build dashboards, automation systems and data-collection pipelines for clients in agriculture, agricultural economics and food security</li>
+          <li>Run SMS-based reporting for communities without smartphones or internet, including a Flask chatbot and a Raspberry Pi gateway</li>
+          <li>Automate reporting, including a monthly farm report that fills a Google Docs template and emails the PDF</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">Before February 2026</p>
+        <h3>Data Analyst and Engineer</h3>
+        <p class="org">Equip Consulting Group, Malawi</p>
+        <ul>
+          <li>Built the 2025 Magic Wall for Mibawa TV, a partnership between Mibawa TV and Equip, and operated it live during the 2025 Malawi elections</li>
+          <li>Delivered Chart.js dashboards on live Google Sheets data for cooperatives, investment and impact programmes</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">Education</p>
+        <h3>BSc in Elcetronics</h3>
+        <p class="org">University of Malawi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT (data/contact.json) ================= -->
+<section class="themed theme-light contact" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="contactHead">Contact</h2>
+      <p id="contactBlurb">Loading contact details…</p>
+      <a class="contact-mail" id="contactMail" href="#contact" hidden></a>
+    </div>
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <span>© <span id="yr">2026</span> Danford Mponda</span>
+    <span>Based in Malawi</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function el(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---------- icons ---------- */
+  var ICONS = {
+    activity:{p:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+    database:{p:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>'},
+    code:{p:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'},
+    chart:{p:'<path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/>'},
+    cloud:{p:'<path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>'},
+    grid:{p:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>'},
+    zap:{p:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'},
+    mail:{p:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>'},
+    link:{p:'<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/>'},
+    top:{p:'<path d="M12 19V5M5 12l7-7 7 7"/>'},
+    arrow:{p:'<path d="M7 17L17 7M17 7H9M17 7V15"/>'},
+    github:{f:true,p:'<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>'},
+    linkedin:{f:true,p:'<path d="M4.98 3.5A2.49 2.49 0 002.5 6a2.49 2.49 0 002.48 2.5A2.5 2.5 0 007.5 6a2.5 2.5 0 00-2.52-2.5zM3 21h4V9H3v12zm6.5 0h3.8v-6.3c0-1.7.6-2.8 2.4-2.8 1.7 0 2.4 1.2 2.4 2.8V21H22v-7c0-3.9-2.1-5.7-4.8-5.7-1.8 0-3 .9-3.7 2h-.1V9H9.5v12z"/>'}
+  };
+  function icon(name, size){
+    var d = ICONS[name] || ICONS.code;
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(d.f ? "currentColor" : "none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d.p+'</svg>';
+  }
+
+  /* ---------- data loading ---------- */
+  function fetchJson(path){
+    return fetch(path).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function showMsg(containerId, cls, html){
+    var box = document.createElement("div");
+    box.className = cls;
+    box.innerHTML = html;
+    var c = el(containerId);
+    c.innerHTML = "";
+    c.appendChild(box);
+  }
+  function showError(containerId, file, err){
+    showMsg(containerId, "load-error",
+      "Couldn't load <code>data/" + esc(file) + "</code>: " + esc(err && err.message || err)
+      + ". Check the file exists and is valid JSON."
+      + '<span class="tip">Tip: browsers block JSON loading when <code>index.html</code> is opened directly from disk. '
+      + 'Run <code>python3 -m http.server</code> inside the folder and open <code>http://localhost:8000</code>, or host it on GitHub Pages.</span>');
+  }
+  function showEmpty(containerId, file){
+    showMsg(containerId, "load-error ok", "Nothing here yet. Add entries to <code>data/" + esc(file) + "</code> and reload.");
+  }
+
+  /* ---------- work grid ---------- */
+  var CHART_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">'
+    + '<rect x="14" y="70" width="20" height="55" fill="white"/><rect x="46" y="40" width="20" height="85" fill="white"/>'
+    + '<rect x="78" y="88" width="20" height="37" fill="white"/><rect x="110" y="20" width="20" height="105" fill="white"/>'
+    + '<polyline points="10,60 50,30 82,55 114,10 150,26 190,4" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  var ACCENTS = {
+    gold:{a:"#2a2110",b:"#a8935a"},
+    navy:{a:"#0d2136",b:"#1a3450"},
+    slate:{a:"#20262c",b:"#57636d"}
+  };
+  function placeholder(p){
+    var ph = document.createElement("div");
+    ph.className = "placeholder";
+    var c = ACCENTS[p.accent] || ACCENTS.navy;
+    ph.style.setProperty("--tile-a", c.a);
+    ph.style.setProperty("--tile-b", c.b);
+    ph.style.setProperty("--chart-mask", 'url("' + CHART_SVG + '")');
+    return ph;
+  }
+  function buildTile(p){
+    var a = document.createElement("a");
+    a.className = "tile size-" + (p.size || "normal");
+    a.href = p.url || "#";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", p.title + " (" + (p.client || "project") + "), opens in a new tab");
+
+    var media = document.createElement("div");
+    media.className = "tile-media";
+    if (p.thumbnail){
+      var img = document.createElement("img");
+      img.src = encodeURI(p.thumbnail);
+      img.alt = "";
+      img.loading = "lazy";
+      img.onerror = function(){ media.innerHTML = ""; media.appendChild(placeholder(p)); };
+      media.appendChild(img);
+    } else {
+      media.appendChild(placeholder(p));
+    }
+    a.appendChild(media);
+
+    var meta = [p.client, p.platform].filter(Boolean).join("  ·  ");
+    a.insertAdjacentHTML("beforeend",
+      '<div class="tile-caption">' + esc(p.title) + '</div>'
+      + '<div class="tile-overlay">'
+      +   '<div class="tile-rule"></div>'
+      +   '<div class="tile-title">' + esc(p.title) + '</div>'
+      +   (meta ? '<div class="tile-meta">' + esc(meta) + '</div>' : '')
+      +   (p.description ? '<div class="tile-desc">' + esc(p.description) + '</div>' : '')
+      +   '<span class="tile-open">Open project ' + icon("arrow", 15) + '</span>'
+      + '</div>');
+    return a;
+  }
+
+  function renderProjects(data){
+    var grid = el("projGrid");
+    var projects = (data && data.projects) || [];
+    if (!projects.length){ showEmpty("projGrid", "projects.json"); return; }
+    grid.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    projects.forEach(function(p){ frag.appendChild(buildTile(p)); });
+    grid.appendChild(frag);
+
+    /* Touch behaviour: the first tap only reveals the text; the "Open project"
+       button on an already-revealed tile is what opens the link. Mouse and
+       keyboard users get the normal whole-card link. */
+    var lastPointer = "mouse";
+    grid.addEventListener("pointerdown", function(e){ lastPointer = e.pointerType || "mouse"; });
+    grid.addEventListener("keydown", function(){ lastPointer = "key"; });
+    function closeAll(except){
+      grid.querySelectorAll(".tile.is-active").forEach(function(t){ if (t !== except) t.classList.remove("is-active"); });
+    }
+    grid.addEventListener("click", function(e){
+      var tile = e.target.closest(".tile");
+      if (!tile) return;
+      if (lastPointer !== "touch" && lastPointer !== "pen") return;
+      var active = tile.classList.contains("is-active");
+      if (active && e.target.closest(".tile-open")) return;   /* let the link open */
+      e.preventDefault();
+      closeAll(tile);
+      tile.classList.toggle("is-active", !active);
+    });
+    document.addEventListener("click", function(e){
+      if (!e.target.closest(".tile")) closeAll();
+    });
+  }
+
+  /* ---------- skills ---------- */
+  function renderSkills(data){
+    var grid = el("skillsGrid");
+    var cats = (data && data.categories) || [];
+    if (!cats.length){ showEmpty("skillsGrid", "skills.json"); return; }
+    grid.innerHTML = cats.map(function(cat){
+      var rows = (cat.skills || []).map(function(s){
+        var bar = "";
+        if (s.level != null){
+          var lvl = Math.max(0, Math.min(100, Number(s.level) || 0));
+          bar = '<div class="bar"><i style="width:' + lvl + '%"></i></div>';
+        }
+        return '<div class="skill-row"><b>' + esc(s.name) + '</b>' + (s.note ? '<span>' + esc(s.note) + '</span>' : '') + bar + '</div>';
+      }).join("");
+      return '<div class="skill-cat"><h3>' + icon(cat.icon, 18) + esc(cat.title) + '</h3>' + rows + '</div>';
+    }).join("");
+  }
+
+  /* ---------- contact ---------- */
+  function renderContact(data){
+    data = data || {};
+    var mail = el("contactMail");
+    if (data.headline) el("contactHead").textContent = data.headline;
+    if (data.blurb) el("contactBlurb").textContent = data.blurb;
+    if (data.email){
+      mail.hidden = false;
+      mail.textContent = data.email;
+      mail.setAttribute("href", "mailto:" + data.email);
+    }
+    el("socials").innerHTML = (data.socials || []).map(function(s){
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.label || "Link")
+        + '" aria-label="' + esc(s.label || "Link") + '">' + icon(s.icon || "link", 20) + '</a>';
+    }).join("") + '<a href="#top" title="Back to top" aria-label="Back to top">' + icon("top", 20) + '</a>';
+  }
+
+  /* ---------- nav ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var links  = el("navLinks");
+  toggle.addEventListener("click", function(){
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.addEventListener("click", function(e){
+    if (e.target.tagName === "A"){
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    }
+  });
+  var sections = ["about","projects","skills","experience"].map(el);
+  var navAnchors = document.querySelectorAll(".nav-links a");
+  if ("IntersectionObserver" in window){
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          navAnchors.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    sections.forEach(function(s){ if (s) nio.observe(s); });
+  }
+  el("yr").textContent = new Date().getFullYear();
+
+  fetchJson("data/projects.json").then(renderProjects).catch(function(e){ showError("projGrid", "projects.json", e); });
+  fetchJson("data/skills.json").then(renderSkills).catch(function(e){ showError("skillsGrid", "skills.json", e); });
+  fetchJson("data/contact.json").then(renderContact).catch(function(e){
+    el("contactBlurb").textContent = "Contact details failed to load. Check data/contact.json.";
+    showError("socials", "contact.json", e);
+  });
+})();
+</script>
+</body>
+</html>
